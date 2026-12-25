@@ -7,9 +7,9 @@
  * więc działa wszędzie).
  *
  * Wynik w dist/:
- *  - wyciagnij-wideo-chromium-<ver>.zip  (Chrome/Brave/Edge/Opera/Vivaldi)
- *  - wyciagnij-wideo-firefox-<ver>.zip   (AMO)
- *  - wyciagnij-wideo-safari-source-<ver>.zip (źródło do konwersji xcrun)
+ *  - video-popper-chromium-<ver>.zip  (Chrome/Brave/Edge/Opera/Vivaldi)
+ *  - video-popper-firefox-<ver>.zip   (AMO)
+ *  - video-popper-safari-source-<ver>.zip (źródło do konwersji xcrun)
  *
  * Paczki sklepowe zawierają WYŁĄCZNIE pliki produkcyjne:
  * manifest.json, background.js, content/, shared/, options/, _locales/,
@@ -126,6 +126,7 @@ const PRODUCTION_FILES = [
   'manifest.json',
   'background.js',
   'README.md',
+  'README.en.md',
   'PRIVACY.md',
   'LICENSE',
   'CHANGELOG.md'
@@ -180,9 +181,9 @@ function main() {
   fs.mkdirSync(DIST, { recursive: true });
 
   const targets = [
-    { file: 'wyciagnij-wideo-chromium-' + version + '.zip' },
-    { file: 'wyciagnij-wideo-firefox-' + version + '.zip' },
-    { file: 'wyciagnij-wideo-safari-source-' + version + '.zip' }
+    { file: 'video-popper-chromium-' + version + '.zip' },
+    { file: 'video-popper-firefox-' + version + '.zip' },
+    { file: 'video-popper-safari-source-' + version + '.zip' }
   ];
 
   for (const target of targets) {

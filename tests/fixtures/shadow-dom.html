@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: zagnieżdżony otwarty Shadow DOM</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #111; color: #eee; }
+    h1 { font-size: 18px; padding: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Shadow DOM — film w zagnieżdżonych OTWARTYCH shadow rootach (poziom 2)</h1>
+  <div id="mount"></div>
+  <script>
+    (function () {
+      function makeVideo() {
+        var canvas = document.createElement('canvas');
+        canvas.width = 640; canvas.height = 360;
+        var ctx = canvas.getContext('2d');
+        var frame = 0;
+        function draw() {
+          ctx.fillStyle = '#4c1d95';
+          ctx.fillRect(0, 0, 640, 360);
+          ctx.fillStyle = '#fff';
+          ctx.font = '28px sans-serif';
+          ctx.fillText('VIDEO IN SHADOW DOM', 20, 180);
+          ctx.fillRect((frame * 4) % 640, 336, 26, 10);
+          frame++;
+          requestAnimationFrame(draw);
+        }
+        draw();
+        var video = document.createElement('video');
+        video.id = 'shadow-video';
+        video.width = 640; video.height = 360;
+        video.muted = true; video.autoplay = true; video.playsInline = true;
+        video.srcObject = canvas.captureStream(30);
+        return video;
+      }
+
+      // Poziom 1: <shadow-player> z otwartym shadow root.
+      class ShadowPlayer extends HTMLElement {
+        constructor() {
+          super();
+          var root = this.attachShadow({ mode: 'open' });
+          root.innerHTML = '<div style="padding:12px;background:#1f2937;border-radius:8px">' +
+            '<div style="color:#9ca3af;font:13px sans-serif;margin-bottom:6px">poziom 1 (open shadow) → poziom 2 poniżej</div>' +
+            '<slot></slot></div>';
+        }
+      }
+      customElements.define('shadow-player', ShadowPlayer);
+
+      // Poziom 2: <shadow-inner> z otwartym shadow root — tu mieszka film.
+      class ShadowInner extends HTMLElement {
+        constructor() {
+          super();
+          var root = this.attachShadow({ mode: 'open' });
+          var wrap = document.createElement('div');
+          root.appendChild(wrap);
+          wrap.appendChild(makeVideo());
+          wrap.querySelector('video').play();
+        }
+      }
+      customElements.define('shadow-inner', ShadowInner);
+
+      var outer = document.createElement('shadow-player');
+      var inner = document.createElement('shadow-inner');
+      outer.appendChild(inner);
+      document.getElementById('mount').appendChild(outer);
+      window.__fixtureReady = true;
+    })();
+  </script>
+</body>
+</html>

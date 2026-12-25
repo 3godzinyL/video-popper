@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: ukryty film</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #111; color: #eee; }
+    h1 { font-size: 18px; padding: 12px; }
+    .label { font-size: 13px; color: #9ca3af; padding: 0 12px; }
+    video { background: #000; margin: 12px; }
+    .invisible-parent { display: none; }
+  </style>
+</head>
+<body>
+  <h1>ukryty film — duży film jest ukryty (display:none w przodku); przycisk ma trafić do widocznego</h1>
+  <div class="label">hidden-big: odtwarzany, duży, ale ukryty rodzic — NIE może zostać wybrany</div>
+  <div class="invisible-parent" id="hidden-parent"></div>
+  <div class="label">visible-medium: widoczny — oczekiwany kandydat</div>
+  <div id="slot-visible"></div>
+  <script>
+    (function () {
+      function makeVideo(id, w, h, color, label) {
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        var frame = 0;
+        function draw() {
+          ctx.fillStyle = color;
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#fff';
+          ctx.font = '24px sans-serif';
+          ctx.fillText(label, 10, h / 2);
+          ctx.fillRect((frame * 3) % w, h - 10, 16, 6);
+          frame++;
+          requestAnimationFrame(draw);
+        }
+        draw();
+        var video = document.createElement('video');
+        video.id = id;
+        video.width = w; video.height = h;
+        video.muted = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.srcObject = canvas.captureStream(30);
+        return video;
+      }
+      var hiddenBig = makeVideo('hidden-big', 800, 450, '#7f1d1d', 'HIDDEN BIG');
+      document.getElementById('hidden-parent').appendChild(hiddenBig);
+      hiddenBig.play();
+      var visible = makeVideo('visible-medium', 480, 270, '#14532d', 'VISIBLE');
+      document.getElementById('slot-visible').appendChild(visible);
+      visible.play();
+      window.__fixtureReady = true;
+    })();
+  </script>
+</body>
+</html>

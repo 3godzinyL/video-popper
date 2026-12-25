@@ -4,7 +4,7 @@
     "description": "Nazwa rozszerzenia wyświetlana w sklepach i na liście dodatków."
   },
   "extensionDescription": {
-    "message": "Przycisk „obraz w obrazie” dla filmów na stronach. Kliknięcie otwiera natywne okno PiP, drugie kliknięcie je zamyka.",
+    "message": "Video Popper (Wyciągnij wideo): przycisk obraz-w-obrazie dla filmów na stronach. Klik otwiera natywne okno PiP, drugie kliknięcie je zamyka.",
     "description": "Opis rozszerzenia wyświetlany w sklepach i w menedżerze dodatków."
   },
   "actionTitle": {

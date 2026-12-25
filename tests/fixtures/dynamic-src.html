@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: dynamiczna zmiana src / SPA</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #111; color: #eee; }
+    h1 { font-size: 18px; padding: 12px; }
+    video { background: #000; margin: 12px; display: block; }
+    button { margin: 6px 12px; padding: 8px 14px; }
+  </style>
+</head>
+<body>
+  <h1>dynamiczna zmiana źródła — ten sam element wideo, podmieniany strumień; przycisk ma zostać</h1>
+  <div id="slot"></div>
+  <button id="swap-source">Podmień źródło (jak przejście do kolejnego filmu w SPA)</button>
+  <button id="replace-element">Podmień cały element wideo</button>
+  <script>
+    (function () {
+      function makeStream(w, h, color, label) {
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        var frame = 0;
+        function draw() {
+          ctx.fillStyle = color;
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#fff';
+          ctx.font = '26px sans-serif';
+          ctx.fillText(label + ' #' + Math.floor(frame / 60), 12, h / 2);
+          ctx.fillRect((frame * 3) % w, h - 10, 16, 6);
+          frame++;
+          requestAnimationFrame(draw);
+        }
+        draw();
+        return canvas.captureStream(30);
+      }
+      var colors = ['#1e3a5f', '#14532d', '#7c2d12', '#4c1d95'];
+      var n = 0;
+      function attachStream(video) {
+        video.srcObject = makeStream(640, 360, colors[n % colors.length], 'SOURCE');
+        n++;
+        video.play();
+      }
+      var video = document.createElement('video');
+      video.id = 'dynamic';
+      video.width = 640; video.height = 360;
+      video.muted = true; video.autoplay = true; video.playsInline = true;
+      attachStream(video);
+      document.getElementById('slot').appendChild(video);
+
+      document.getElementById('swap-source').addEventListener('click', function () {
+        // Symulacja SPA: ten sam element, nowe źródło (emptied -> loadstart).
+        attachStream(video);
+      });
+      document.getElementById('replace-element').addEventListener('click', function () {
+        // Symulacja SPA: nowy element wideo w tym samym miejscu.
+        var old = document.getElementById('dynamic');
+        var fresh = document.createElement('video');
+        fresh.id = 'dynamic';
+        fresh.width = 640; fresh.height = 360;
+        fresh.muted = true; fresh.autoplay = true; fresh.playsInline = true;
+        attachStream(fresh);
+        old.replaceWith(fresh);
+        video = fresh;
+      });
+      window.__fixtureReady = true;
+    })();
+  </script>
+</body>
+</html>

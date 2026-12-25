@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: PiP zablokowany przez stronę</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #111; color: #eee; }
+    h1 { font-size: 18px; padding: 12px; }
+    video { background: #000; margin: 12px; }
+  </style>
+</head>
+<body>
+  <h1>PiP zablokowany — film ma atrybut disablepictureinpicture; rozszerzenie NIE może go usunąć,
+    po kliknięciu przycisku ma pokazać czytelny komunikat</h1>
+  <div id="slot"></div>
+  <script>
+    (function () {
+      var canvas = document.createElement('canvas');
+      canvas.width = 640; canvas.height = 360;
+      var ctx = canvas.getContext('2d');
+      var frame = 0;
+      function draw() {
+        ctx.fillStyle = '#7f1d1d';
+        ctx.fillRect(0, 0, 640, 360);
+        ctx.fillStyle = '#fff';
+        ctx.font = '26px sans-serif';
+        ctx.fillText('DISABLE PiP = TRUE', 20, 180);
+        ctx.fillRect((frame * 4) % 640, 336, 26, 10);
+        frame++;
+        requestAnimationFrame(draw);
+      }
+      draw();
+      var video = document.createElement('video');
+      video.id = 'blocked';
+      video.width = 640; video.height = 360;
+      video.muted = true; video.autoplay = true; video.playsInline = true;
+      video.disablePictureInPicture = true;
+      video.setAttribute('disablepictureinpicture', '');
+      video.srcObject = canvas.captureStream(30);
+      document.getElementById('slot').appendChild(video);
+      video.play();
+      window.__fixtureReady = true;
+    })();
+  </script>
+</body>
+</html>

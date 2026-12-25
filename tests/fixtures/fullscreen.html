@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: fullscreen</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #111; color: #eee; }
+    h1 { font-size: 18px; padding: 12px; }
+    #player { display: inline-block; background: #000; }
+    #player:fullscreen { display: flex; align-items: center; justify-content: center; background: #000; }
+    #controls { padding:12px; }
+    button { padding: 8px 14px; }
+  </style>
+</head>
+<body>
+  <h1>fullscreen — przycisk nakładki musi być widoczny także w trybie pełnoekranowym</h1>
+  <div id="player"></div>
+  <div id="controls">
+    <button id="go-fullscreen">Włącz fullscreen</button>
+    <button id="exit-fullscreen">Wyłącz fullscreen</button>
+  </div>
+  <script>
+    (function () {
+      var canvas = document.createElement('canvas');
+      canvas.width = 800; canvas.height = 450;
+      var ctx = canvas.getContext('2d');
+      var frame = 0;
+      function draw() {
+        ctx.fillStyle = '#1e3a5f';
+        ctx.fillRect(0, 0, 800, 450);
+        ctx.fillStyle = '#fff';
+        ctx.font = '30px sans-serif';
+        ctx.fillText('FULLSCREEN TEST', 30, 220);
+        ctx.fillRect((frame * 4) % 800, 420, 28, 12);
+        frame++;
+        requestAnimationFrame(draw);
+      }
+      draw();
+      var video = document.createElement('video');
+      video.id = 'fs-video';
+      video.width = 800; video.height = 450;
+      video.muted = true; video.autoplay = true; video.playsInline = true;
+      video.srcObject = canvas.captureStream(30);
+      var player = document.getElementById('player');
+      player.appendChild(video);
+      video.play();
+      document.getElementById('go-fullscreen').addEventListener('click', function () {
+        player.requestFullscreen();
+      });
+      document.getElementById('exit-fullscreen').addEventListener('click', function () {
+        if (document.fullscreenElement) { document.exitFullscreen(); }
+      });
+      window.__fixtureReady = true;
+    })();
+  </script>
+</body>
+</html>

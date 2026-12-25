@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: pojedynczy film</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #111; color: #eee; }
+    h1 { font-size: 18px; padding: 12px; }
+    #stage { display: flex; justify-content: center; padding: 20px; }
+    video { background: #000; }
+  </style>
+</head>
+<body>
+  <h1>pojedynczy film — jeden duży odtwarzany element wideo</h1>
+  <div id="stage"></div>
+  <script>
+    // Film z canvas.captureStream — działa offline, bez plików wideo.
+    (function () {
+      var canvas = document.createElement('canvas');
+      canvas.width = 640; canvas.height = 360;
+      var ctx = canvas.getContext('2d');
+      var frame = 0;
+      function draw() {
+        ctx.fillStyle = '#1e3a5f';
+        ctx.fillRect(0, 0, 640, 360);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '32px sans-serif';
+        ctx.fillText('SINGLE VIDEO', 20, 180);
+        ctx.fillRect((frame * 4) % 640, 330, 30, 12);
+        frame++;
+        requestAnimationFrame(draw);
+      }
+      draw();
+      var video = document.createElement('video');
+      video.id = 'single';
+      video.width = 640; video.height = 360;
+      video.muted = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.srcObject = canvas.captureStream(30);
+      document.getElementById('stage').appendChild(video);
+      video.play();
+      window.__fixtureReady = true;
+    })();
+  </script>
+</body>
+</html>

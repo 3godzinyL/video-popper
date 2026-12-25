@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: film w iframe (child)</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #0b3d2e; color: #eee; }
+    p { font-size: 14px; padding: 8px; }
+  </style>
+</head>
+<body>
+  <p>To jest dokument w iframe — powinien dostać WŁASNY przycisk „Wyciągnij wideo”.</p>
+  <div id="slot"></div>
+  <script>
+    (function () {
+      var canvas = document.createElement('canvas');
+      canvas.width = 640; canvas.height = 340;
+      var ctx = canvas.getContext('2d');
+      var frame = 0;
+      function draw() {
+        ctx.fillStyle = '#065f46';
+        ctx.fillRect(0, 0, 640, 340);
+        ctx.fillStyle = '#fff';
+        ctx.font = '28px sans-serif';
+        ctx.fillText('VIDEO INSIDE IFRAME', 20, 170);
+        ctx.fillRect((frame * 4) % 640, 316, 26, 10);
+        frame++;
+        requestAnimationFrame(draw);
+      }
+      draw();
+      var video = document.createElement('video');
+      video.id = 'iframe-video';
+      video.width = 640; video.height = 340;
+      video.muted = true; video.autoplay = true; video.playsInline = true;
+      video.srcObject = canvas.captureStream(30);
+      document.getElementById('slot').appendChild(video);
+      video.play();
+      window.__fixtureReady = true;
+    })();
+  </script>
+</body>
+</html>

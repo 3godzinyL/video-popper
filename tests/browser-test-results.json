@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-25T08:18:32.874Z",
+  "results": [
+    {
+      "name": "T1. Rozszerzenie MV3 ładuje się, service worker działa",
+      "status": "PASS",
+      "detail": "id: epdploonepjkegciadlhhbnjeicjalld"
+    },
+    {
+      "name": "T2. Przycisk nad pojedynczym filmem (open Shadow DOM, etykieta PL)",
+      "status": "PASS",
+      "detail": "etykieta: „⧉ Wyciągnij wideo”, nad filmem: true, PL: true"
+    },
+    {
+      "name": "T3. Kliknięcie przycisku otwiera natywne PiP",
+      "status": "PASS",
+      "detail": "pictureInPictureEnabled=true, element PiP: single"
+    },
+    {
+      "name": "T4. Drugie kliknięcie zamyka aktywne PiP",
+      "status": "PASS",
+      "detail": "po drugim kliknięciu element PiP: null, etykieta: „⧉ Wyciągnij wideo”"
+    },
+    {
+      "name": "T5. Wiele filmów — przycisk przy najlepszym, wybór deterministyczny",
+      "status": "PASS",
+      "detail": "wybór 1: playing-big, po przeładowaniu: playing-big"
+    },
+    {
+      "name": "T6. Ukryty film (display:none w przodku) jest pomijany",
+      "status": "PASS",
+      "detail": "przycisk przy widocznym filmie: true"
+    },
+    {
+      "name": "T7. Film w zagnieżdżonym otwartym Shadow DOM — przycisk działa",
+      "status": "PASS",
+      "detail": "przycisk nad filmem w cieniu: true"
+    },
+    {
+      "name": "T8. iframe same-origin — własny przycisk wewnątrz ramki",
+      "status": "PASS",
+      "detail": "etykieta w ramce: „⧉ Wyciągnij wideo”, host w dokumencie głównym: false"
+    },
+    {
+      "name": "T9a. iframe cross-origin — nakładka w obcych ramkach",
+      "status": "PASS",
+      "detail": "ramki z własnym przyciskiem: 2/2"
+    },
+    {
+      "name": "T9b. iframe bez allow=\"picture-in-picture\" — decyzja przeglądarki uszanowana",
+      "status": "PASS",
+      "detail": "przeglądarka (Chrome 159) zezwoliła na natywne PiP w tej ramce — rozszerzenie nie obchodzi niczego"
+    },
+    {
+      "name": "T10. disablepictureinpicture — komunikat i BRAK obejścia",
+      "status": "PASS",
+      "detail": "toast: „Ta strona blokuje obraz w obrazie dla tego filmu.”, flaga nienaruszona: true"
+    },
+    {
+      "name": "T11. Strona bez filmu — brak nakładki (leniwe tworzenie DOM)",
+      "status": "PASS",
+      "detail": "host istnieje: false"
+    },
+    {
+      "name": "T12a. Ustawienia: enabled=false chowa przycisk",
+      "status": "PASS",
+      "detail": "info: {\"exists\":false}"
+    },
+    {
+      "name": "T12b. Ustawienia: pozycja bottom-left działa",
+      "status": "PASS",
+      "detail": "przycisk: (328,411), film: (320,89,640,360)"
+    },
+    {
+      "name": "T12c. Ustawienia: domena na liście wyłączonych — brak przycisku",
+      "status": "PASS",
+      "detail": "info: {\"exists\":false}"
+    },
+    {
+      "name": "T13. Pojedyncza inicjalizacja — dokładnie jeden host nakładki",
+      "status": "PASS",
+      "detail": "liczba hostów: 1"
+    },
+    {
+      "name": "T14. SPA: zmiana src i podmiana elementu wideo — przycisk pozostaje",
+      "status": "PASS",
+      "detail": "po zmianie src: true, po podmianie elementu: true"
+    },
+    {
+      "name": "T15. Fullscreen — przycisk widoczny na pełnym ekranie",
+      "status": "PASS",
+      "detail": "{\"fullscreen\":true,\"hostInFullscreen\":true,\"buttonVisible\":true}"
+    },
+    {
+      "name": "T16. Protokół invoke (symulacja kliknięcia ikony na pasku)",
+      "status": "PASS",
+      "detail": "wiadomość obsłużona: true; PiP: single; toast: brak"
+    },
+    {
+      "name": "T17. Brak błędów w konsoli przeglądarki podczas wszystkich testów",
+      "status": "PASS",
+      "detail": "0 błędów"
+    },
+    {
+      "name": "T18. Etykieta EN przy przeglądarce z --lang=en-US",
+      "status": "PASS",
+      "detail": "etykieta: „⧉ Pop out video”"
+    }
+  ],
+  "consoleErrors": []
+}

@@ -1,14 +1,14 @@
 {
   "extensionName": {
-    "message": "Pop Out Video",
+    "message": "Video Popper",
     "description": "Extension name shown in stores and the add-ons list."
   },
   "extensionDescription": {
-    "message": "Picture-in-picture button for videos on web pages. One click opens the native PiP window, a second click closes it.",
+    "message": "One-click picture-in-picture button for any video. Pop the video out into a floating PiP window, click again to close.",
     "description": "Extension description shown in stores and the add-ons manager."
   },
   "actionTitle": {
-    "message": "Pop Out Video — picture-in-picture",
+    "message": "Video Popper — picture-in-picture",
     "description": "Toolbar icon tooltip."
   },
   "buttonLabel": {
@@ -48,7 +48,7 @@
     "description": "Generic PiP error message."
   },
   "optionsTitle": {
-    "message": "Pop Out Video — settings",
+    "message": "Video Popper — settings",
     "description": "Settings page title."
   },
   "optionsEnabled": {

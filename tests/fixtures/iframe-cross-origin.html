@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: iframe cross-origin</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #111; color: #eee; }
+    h1 { font-size: 18px; padding: 12px; }
+    iframe { border: 2px solid #374151; margin: 12px; width: 700px; height: 460px; }
+  </style>
+</head>
+<body>
+  <h1>iframe cross-origin — film w ramce z INNEGO origin (port); nakładka działa wewnątrz ramki,
+    PiP wymaga allow="picture-in-picture" (drugi iframe celowo go nie ma)</h1>
+  <iframe id="child-with-allow" src="__CROSS_ORIGIN_URL__" allow="picture-in-picture" title="cross-origin z allow"></iframe>
+  <iframe id="child-no-allow" src="__CROSS_ORIGIN_URL__" title="cross-origin bez allow"></iframe>
+</body>
+</html>

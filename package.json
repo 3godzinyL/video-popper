@@ -1,7 +1,7 @@
 {
-  "name": "wyciagnij-wideo",
+  "name": "video-popper",
   "version": "1.0.0",
-  "description": "Rozszerzenie MV3 „Wyciągnij wideo” — przycisk obraz-w-obrazie dla filmów. Bez bundlera, czysty JavaScript.",
+  "description": "Video Popper (Wyciągnij wideo) — one-click picture-in-picture button for any video. MV3, no bundler, no telemetry.",
   "private": true,
   "license": "MIT",
   "scripts": {

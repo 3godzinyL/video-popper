@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="Video Popper — wyciągnij wideo do okna PiP jednym kliknięciem">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="iconbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f2937"/>
+      <stop offset="1" stop-color="#0a101c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="420" rx="0" fill="url(#bg)"/>
+  <circle cx="220" cy="210" r="240" fill="url(#glow)"/>
+
+  <!-- Ikona 128 przeskalowana x1.6 -->
+  <g transform="translate(96, 108) scale(1.6)">
+    <rect x="0" y="0" width="128" height="128" rx="28" fill="url(#iconbg)"/>
+    <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="27.5" fill="none" stroke="#243044" stroke-width="1.5"/>
+    <rect x="16.6" y="21.8" width="94.8" height="78.1" rx="14" fill="none" stroke="#f9fafb" stroke-width="9.6"/>
+    <path d="M42.9 40.3 L42.9 78.7 L74.9 59.5 Z" fill="#f9fafb"/>
+    <rect x="62.1" y="64" width="52.5" height="44.2" rx="9.6" fill="#f9fafb"/>
+    <rect x="67.2" y="69.1" width="42.4" height="34.1" rx="5.8" fill="#3b82f6"/>
+  </g>
+
+  <!-- Typografia -->
+  <text x="360" y="180" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#f9fafb">Video Popper</text>
+  <text x="362" y="238" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="400" fill="#c7d2fe">Wyciągnij wideo do okna PiP jednym kliknięciem — z każdej strony.</text>
+  <text x="362" y="286" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#93a5c4">Rozszerzenie MV3 · Chrome · Brave · Edge · Opera · Vivaldi · Firefox 153+</text>
+
+  <!-- Pigułki -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" text-anchor="middle">
+    <rect x="362" y="322" width="178" height="44" rx="22" fill="#3b82f6"/>
+    <text x="451" y="351" fill="#ffffff">Manifest V3</text>
+    <rect x="552" y="322" width="190" height="44" rx="22" fill="none" stroke="#3b82f6" stroke-width="2"/>
+    <text x="647" y="351" fill="#c7d2fe">Bez telemetrii</text>
+    <rect x="754" y="322" width="256" height="44" rx="22" fill="none" stroke="#3b82f6" stroke-width="2"/>
+    <text x="882" y="351" fill="#c7d2fe">PL / EN · open source</text>
+  </g>
+</svg>

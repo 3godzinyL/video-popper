@@ -2,6 +2,9 @@
 
 ## 1.0.0 (2026-12-25)
 
+Nazwa / Naming: marka angielska **Video Popper**, polska nazwa UI **Wyciągnij wideo**
+(domyślny locale PL). Paczki: `video-popper-chromium / -firefox / -safari-source`.
+
 Pierwsze wydanie produkcyjne — kompletna przebudowa względem wersji 0.x.
 
 ### Dodano

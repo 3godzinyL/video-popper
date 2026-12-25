@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: iframe same-origin</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #111; color: #eee; }
+    h1 { font-size: 18px; padding: 12px; }
+    iframe { border: 2px solid #374151; margin: 12px; width: 700px; height: 460px; }
+  </style>
+</head>
+<body>
+  <h1>iframe same-origin — film w ramce z tej samej domeny; nakładka powinna pojawić się WEWNĄTRZ iframe</h1>
+  <iframe id="child" src="iframe-child.html" allow="picture-in-picture" title="ramka same-origin"></iframe>
+</body>
+</html>
