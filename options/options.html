@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="optionsTitle">Wyciągnij wideo — ustawienia</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="card">
+    <h1 data-i18n="optionsTitle">Wyciągnij wideo — ustawienia</h1>
+
+    <section class="field">
+      <label class="switch-row">
+        <input type="checkbox" id="enabled">
+        <span data-i18n="optionsEnabled">Pokazuj przycisk na filmach</span>
+      </label>
+    </section>
+
+    <section class="field">
+      <label for="position" data-i18n="optionsPosition">Pozycja przycisku na filmie</label>
+      <select id="position">
+        <option value="top-right" data-i18n="posTopRight">Prawy górny róg</option>
+        <option value="top-left" data-i18n="posTopLeft">Lewy górny róg</option>
+        <option value="bottom-right" data-i18n="posBottomRight">Prawy dolny róg</option>
+        <option value="bottom-left" data-i18n="posBottomLeft">Lewy dolny róg</option>
+      </select>
+    </section>
+
+    <section class="field">
+      <label for="disabledHosts" data-i18n="optionsDisabledHosts">Domeny bez przycisku (jedna na linię)</label>
+      <textarea id="disabledHosts" rows="6" spellcheck="false" placeholder="example.com"></textarea>
+      <p class="hint" data-i18n="optionsDisabledHostsHint">Np. example.com lub sub.example.com. Ikona na pasku nadal działa na tych domenach.</p>
+    </section>
+
+    <section class="actions">
+      <button type="button" id="save" class="primary" data-i18n="optionsSave">Zapisz</button>
+      <button type="button" id="reset" data-i18n="optionsReset">Przywróć domyślne</button>
+      <span id="status" class="status" role="status" aria-live="polite"></span>
+    </section>
+
+    <p class="hint shortcut-hint" data-i18n="optionsShortcutHint">Skrót klawiszowy: Alt+Shift+P (można zmienić w chrome://extensions/shortcuts lub about:addons). Najpewniejszą ścieżką jest przycisk bezpośrednio na filmie.</p>
+  </main>
+  <script src="../shared/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

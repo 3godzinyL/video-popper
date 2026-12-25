@@ -1,0 +1,106 @@
+{
+  "extensionName": {
+    "message": "Wyciągnij wideo",
+    "description": "Nazwa rozszerzenia wyświetlana w sklepach i na liście dodatków."
+  },
+  "extensionDescription": {
+    "message": "Przycisk „obraz w obrazie” dla filmów na stronach. Kliknięcie otwiera natywne okno PiP, drugie kliknięcie je zamyka.",
+    "description": "Opis rozszerzenia wyświetlany w sklepach i w menedżerze dodatków."
+  },
+  "actionTitle": {
+    "message": "Wyciągnij wideo — obraz w obrazie",
+    "description": "Podpowiedź ikony na pasku narzędzi."
+  },
+  "buttonLabel": {
+    "message": "⧉ Wyciągnij wideo",
+    "description": "Etykieta przycisku nakładki na filmie."
+  },
+  "buttonExitLabel": {
+    "message": "Zamknij PiP",
+    "description": "Etykieta przycisku, gdy okno PiP jest aktywne dla tego filmu."
+  },
+  "toastNoVideo": {
+    "message": "Nie znaleziono filmu do wyświetlenia w oknie PiP.",
+    "description": "Komunikat, gdy na stronie nie ma kwalifikującego się filmu."
+  },
+  "toastNotSupported": {
+    "message": "Ta przeglądarka lub strona nie obsługuje obrazu w obrazie.",
+    "description": "Komunikat dla braku wsparcia API PiP."
+  },
+  "toastNotAllowed": {
+    "message": "Przeglądarka zablokowała okno PiP. Kliknij przycisk bezpośrednio na filmie.",
+    "description": "Komunikat dla NotAllowedError, np. brak aktywacji użytkownika przy kliknięciu ikony w Firefoxie."
+  },
+  "toastBlocked": {
+    "message": "Ta strona blokuje obraz w obrazie dla tego filmu.",
+    "description": "Komunikat dla SecurityError i disablePictureInPicture."
+  },
+  "toastInvalidState": {
+    "message": "Film nie jest jeszcze gotowy do wyświetlenia w oknie PiP. Spróbuj ponownie za chwilę.",
+    "description": "Komunikat dla InvalidStateError."
+  },
+  "toastAborted": {
+    "message": "Otwarcie okna PiP zostało przerwane.",
+    "description": "Komunikat dla AbortError."
+  },
+  "toastFailed": {
+    "message": "Nie udało się otworzyć okna PiP.",
+    "description": "Ogólny komunikat błędu PiP."
+  },
+  "optionsTitle": {
+    "message": "Wyciągnij wideo — ustawienia",
+    "description": "Tytuł strony ustawień."
+  },
+  "optionsEnabled": {
+    "message": "Pokazuj przycisk na filmach",
+    "description": "Globalny przełącznik przycisku nakładki."
+  },
+  "optionsPosition": {
+    "message": "Pozycja przycisku na filmie",
+    "description": "Etykieta wyboru rogu filmu dla przycisku."
+  },
+  "posTopRight": {
+    "message": "Prawy górny róg",
+    "description": "Pozycja przycisku: prawy górny róg filmu."
+  },
+  "posTopLeft": {
+    "message": "Lewy górny róg",
+    "description": "Pozycja przycisku: lewy górny róg filmu."
+  },
+  "posBottomRight": {
+    "message": "Prawy dolny róg",
+    "description": "Pozycja przycisku: prawy dolny róg filmu."
+  },
+  "posBottomLeft": {
+    "message": "Lewy dolny róg",
+    "description": "Pozycja przycisku: lewy dolny róg filmu."
+  },
+  "optionsDisabledHosts": {
+    "message": "Domeny bez przycisku (jedna na linię)",
+    "description": "Lista hostname'ów, na których przycisk jest ukryty."
+  },
+  "optionsDisabledHostsHint": {
+    "message": "Np. example.com lub sub.example.com. Ikona na pasku nadal działa na tych domenach.",
+    "description": "Podpowiedź pod listą domen."
+  },
+  "optionsSave": {
+    "message": "Zapisz",
+    "description": "Przycisk zapisywania ustawień."
+  },
+  "optionsSaved": {
+    "message": "Zapisano.",
+    "description": "Potwierdzenie zapisu ustawień."
+  },
+  "optionsReset": {
+    "message": "Przywróć domyślne",
+    "description": "Przycisk przywracania domyślnych ustawień."
+  },
+  "optionsInvalidDomain": {
+    "message": "Nieprawidłowa domena: {domain}. Popraw listę i zapisz ponownie.",
+    "description": "Błąd walidacji domeny w ustawieniach."
+  },
+  "optionsShortcutHint": {
+    "message": "Skrót klawiszowy: Alt+Shift+P (można zmienić w chrome://extensions/shortcuts lub about:addons). Najpewniejszą ścieżką jest przycisk bezpośrednio na filmie.",
+    "description": "Informacja o skrócie klawiszowym i jego ograniczeniach."
+  }
+}

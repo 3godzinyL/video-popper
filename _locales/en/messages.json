@@ -1,0 +1,106 @@
+{
+  "extensionName": {
+    "message": "Pop Out Video",
+    "description": "Extension name shown in stores and the add-ons list."
+  },
+  "extensionDescription": {
+    "message": "Picture-in-picture button for videos on web pages. One click opens the native PiP window, a second click closes it.",
+    "description": "Extension description shown in stores and the add-ons manager."
+  },
+  "actionTitle": {
+    "message": "Pop Out Video — picture-in-picture",
+    "description": "Toolbar icon tooltip."
+  },
+  "buttonLabel": {
+    "message": "⧉ Pop out video",
+    "description": "Overlay button label on the video."
+  },
+  "buttonExitLabel": {
+    "message": "Close PiP",
+    "description": "Button label when the PiP window is active for this video."
+  },
+  "toastNoVideo": {
+    "message": "No video found to show in a PiP window.",
+    "description": "Shown when the page has no eligible video."
+  },
+  "toastNotSupported": {
+    "message": "This browser or page does not support picture-in-picture.",
+    "description": "Shown when the PiP API is unavailable."
+  },
+  "toastNotAllowed": {
+    "message": "The browser blocked the PiP window. Click the button directly on the video.",
+    "description": "Shown for NotAllowedError, e.g. missing user activation for toolbar clicks in Firefox."
+  },
+  "toastBlocked": {
+    "message": "This page blocks picture-in-picture for this video.",
+    "description": "Shown for SecurityError and disablePictureInPicture."
+  },
+  "toastInvalidState": {
+    "message": "The video is not ready for a PiP window yet. Try again in a moment.",
+    "description": "Shown for InvalidStateError."
+  },
+  "toastAborted": {
+    "message": "Opening the PiP window was aborted.",
+    "description": "Shown for AbortError."
+  },
+  "toastFailed": {
+    "message": "Could not open the PiP window.",
+    "description": "Generic PiP error message."
+  },
+  "optionsTitle": {
+    "message": "Pop Out Video — settings",
+    "description": "Settings page title."
+  },
+  "optionsEnabled": {
+    "message": "Show the button on videos",
+    "description": "Global overlay button switch."
+  },
+  "optionsPosition": {
+    "message": "Button position on the video",
+    "description": "Label for the corner picker."
+  },
+  "posTopRight": {
+    "message": "Top right",
+    "description": "Button position: top right corner of the video."
+  },
+  "posTopLeft": {
+    "message": "Top left",
+    "description": "Button position: top left corner of the video."
+  },
+  "posBottomRight": {
+    "message": "Bottom right",
+    "description": "Button position: bottom right corner of the video."
+  },
+  "posBottomLeft": {
+    "message": "Bottom left",
+    "description": "Button position: bottom left corner of the video."
+  },
+  "optionsDisabledHosts": {
+    "message": "Domains without the button (one per line)",
+    "description": "List of hostnames where the button is hidden."
+  },
+  "optionsDisabledHostsHint": {
+    "message": "E.g. example.com or sub.example.com. The toolbar icon still works on those domains.",
+    "description": "Hint under the domain list."
+  },
+  "optionsSave": {
+    "message": "Save",
+    "description": "Save settings button."
+  },
+  "optionsSaved": {
+    "message": "Saved.",
+    "description": "Settings saved confirmation."
+  },
+  "optionsReset": {
+    "message": "Restore defaults",
+    "description": "Restore default settings button."
+  },
+  "optionsInvalidDomain": {
+    "message": "Invalid domain: {domain}. Fix the list and save again.",
+    "description": "Domain validation error in settings."
+  },
+  "optionsShortcutHint": {
+    "message": "Keyboard shortcut: Alt+Shift+P (change it in chrome://extensions/shortcuts or about:addons). The button directly on the video is the most reliable path.",
+    "description": "Keyboard shortcut information and its limitations."
+  }
+}
