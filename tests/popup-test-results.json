@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-25T09:13:00.675Z",
+  "results": [
+    {
+      "name": "P1. Service worker + panel popup dostępny",
+      "status": "PASS",
+      "detail": "id: epdploonepjkegciadlhhbnjeicjalld"
+    },
+    {
+      "name": "P2. Panel renderuje się (tytuł, podtytuł, przycisk wykrywania)",
+      "status": "PASS",
+      "detail": "h1: „Video Popper”, przycisk: „Wykryj wideo na tej stronie”, szerokość: 360px"
+    },
+    {
+      "name": "P3. Panel bez błędów JavaScript",
+      "status": "PASS",
+      "detail": "0 błędów konsoli"
+    },
+    {
+      "name": "P4. Panel pokazuje obie karty z filmem (bieżąca + lista, tytuły z content scriptu)",
+      "status": "PASS",
+      "detail": "bieżąca: „Fixture: wiele filmów”, lista: „Fixture: pojedynczy film”"
+    },
+    {
+      "name": "P5. Karta ma przyciski „Mini okno” i „Otwórz kartę”",
+      "status": "PASS",
+      "detail": "Mini okno / Otwórz kartę"
+    },
+    {
+      "name": "P6. „Bieżąca karta” pokazuje właściwą stronę (tytuł z content scriptu)",
+      "status": "PASS",
+      "detail": "tytuł: „Fixture: wiele filmów”, odznaka: „Gra”"
+    },
+    {
+      "name": "P7. Odznaka bieżącej karty: film jest odtwarzany",
+      "status": "PASS",
+      "detail": "odznaka: „Gra”"
+    },
+    {
+      "name": "P8. „Wykryj wideo na tej stronie” znajduje film i odblokowuje mini okno",
+      "status": "PASS",
+      "detail": "status: „Wykryto: 3 film(ów), odtwarzany”"
+    },
+    {
+      "name": "P9. Przycisk „Mini okno” w panelu otwiera PiP na bieżącej stronie",
+      "status": "PASS",
+      "detail": "PiP na karcie B; userActivation.isActive=true; status: „Mini okno otwarte. Kliknij ponownie, aby je zamknąć.”"
+    },
+    {
+      "name": "P10. „Mini okno” z listy kart otwiera PiP na tej karcie",
+      "status": "PASS",
+      "detail": "PiP otwarty na karcie A bez otwierania jej na wierzchu"
+    },
+    {
+      "name": "P11. „Otwórz kartę” przenosi do wskazanej karty",
+      "status": "PASS",
+      "detail": "karta A: visibilityState=visible („Fixture: pojedynczy film”)"
+    },
+    {
+      "name": "P12. Licznik na ikonie rozszerzenia (grające karty / PiP)",
+      "status": "PASS",
+      "detail": "tekst: „PiP”"
+    },
+    {
+      "name": "P13. Wstrzyknięcie content scriptów na żądanie (scripting + activeTab) działa",
+      "status": "NOT RUN",
+      "detail": "headless nie potrafi kliknąć ikony rozszerzenia, więc brak grantu activeTab („Cannot access contents of the page. Extension manifest must request permission to access the respective host.”); wymaga testu ręcznego"
+    }
+  ],
+  "pageConsoleErrors": []
+}

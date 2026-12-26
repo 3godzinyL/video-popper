@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Popper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <img class="logo" src="../icons/icon-48.png" alt="" width="30" height="30">
+    <div class="titles">
+      <h1>Video Popper</h1>
+      <p class="subtitle" data-i18n="popupSubtitle">Panel filmów</p>
+    </div>
+    <label class="switch" id="enabledSwitchLabel">
+      <input type="checkbox" id="enabledToggle" aria-label="Przycisk na filmach">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="card current" aria-labelledby="currentHeading">
+    <h2 id="currentHeading" data-i18n="popupCurrentTab">Bieżąca karta</h2>
+    <div class="tab-row">
+      <img class="favicon" id="activeFavicon" alt="" width="16" height="16">
+      <span class="tab-title" id="activeTitle">—</span>
+      <span class="badge badge-hidden" id="activeBadge"></span>
+    </div>
+    <div class="actions-col">
+      <button type="button" class="btn primary" id="detectBtn" data-i18n="popupDetect">Wykryj wideo na tej stronie</button>
+      <button type="button" class="btn accent pip-btn" id="activePipBtn" hidden data-i18n="popupOpenMini">Otwórz w mini oknie</button>
+    </div>
+    <p class="status" id="detectStatus" role="status" aria-live="polite"></p>
+    <button type="button" class="link" id="reloadTabBtn" hidden data-i18n="popupRefreshTab">Odśwież kartę</button>
+  </section>
+
+  <section class="cards-section" aria-labelledby="cardsHeading">
+    <div class="cards-header">
+      <h2 id="cardsHeading" data-i18n="popupTabsWithVideo">Karty z wideo</h2>
+      <span class="count" id="cardsCount">0</span>
+    </div>
+    <div id="cardsList" class="cards-list"></div>
+    <div class="empty" id="emptyState">
+      <div class="empty-icon">🎬</div>
+      <p class="empty-title" data-i18n="popupEmptyTitle">Jeszcze nic nie gra</p>
+      <p class="empty-hint" data-i18n="popupEmptyHint">Otwórz stronę z filmem i kliknij „Wykryj wideo na tej stronie”.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <button type="button" class="link" id="settingsBtn" data-i18n="popupSettings">Ustawienia</button>
+    <span class="version" id="versionLabel"></span>
+  </footer>
+
+  <script src="../shared/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
